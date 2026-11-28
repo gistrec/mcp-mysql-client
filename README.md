@@ -22,6 +22,8 @@
 
 ## Быстрый старт
 
+Нужен Node.js 20+.
+
 Claude Code:
 
 ```bash

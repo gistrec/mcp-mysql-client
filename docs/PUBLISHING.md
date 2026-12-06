@@ -44,13 +44,19 @@ grep -n 'mcpName' package.json; grep -n '"name"' server.json
 ```bash
 brew install mcp-publisher                            # или бинарь из релизов modelcontextprotocol/registry
 mcp-publisher logout                                  # логин поверх живого токена его не перевыпустит
-mcp-publisher login github --token "$(gh auth token)"
+mcp-publisher login github                            # device-flow в браузере или classic PAT из MCP_GITHUB_TOKEN
 mcp-publisher publish                                 # из корня репозитория, где лежит server.json
 ```
 
 > ⚠️ JWT реестра живёт **около часа**. Если публикация затянулась после логина — 401; повторите
-> `mcp-publisher logout && mcp-publisher login github --token "$(gh auth token)"` прямо перед
-> `publish`.
+> `mcp-publisher logout && mcp-publisher login github` прямо перед `publish`.
+
+> ⚠️ **`gh auth token` больше не подходит.** С 2026-12-06 реестр принимает только токены `ghp_…`
+> и `github_pat_…` ([GHSA-gffq-g4jm-4rph](https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-gffq-g4jm-4rph)),
+> токен `gh` (`gho_…`) получает `401 … This type of token is not accepted`. Для личного
+> `io.github.gistrec/*` хватает device-flow (`mcp-publisher login github` без `MCP_GITHUB_TOKEN`,
+> подтверждение в браузере). Без браузера подойдёт classic PAT (`ghp_…`) в `MCP_GITHUB_TOKEN`:
+> для личного namespace scope не нужен.
 
 ### Что проверяет реестр
 
